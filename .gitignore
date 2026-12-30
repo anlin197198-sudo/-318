@@ -1,0 +1,21 @@
+# Local dependencies, builds and developer exports
+node_modules/
+__pycache__/
+*.py[cod]
+/westbound.html
+/lab-report/
+/samples/
+/launch.jpg
+/turntable/build/
+/turntable/out/
+/roadtest/build/
+/roadtest/out/
+/handlingfilm/build/
+/handlingfilm/out/
+*.blend[0-9]
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
