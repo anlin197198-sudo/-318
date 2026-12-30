@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>向西 318　·　试验记录</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#233838;background:#f4f3ee;font:15px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
+button,a{font:inherit;cursor:pointer;color:inherit;text-decoration:none}button{border:none;background:none;padding:0}
+:focus-visible{outline:3px solid #e6a642;outline-offset:4px}
+main,header>div,footer{width:min(1460px,93vw);margin:auto}
+header{background:#132626;color:#f1f3ea;border-bottom:1px solid #fff2}
+header>div,.line,nav,header b,.row,.key{display:flex;align-items:center;justify-content:space-between}
+header>div{height:68px}header b{letter-spacing:.13em;font-size:18px;gap:.66em}
+header b span{font:900 italic 22px Arial;color:#eeb359}
+header svg{width:41px}
+header small{font:600 11px/1.5 Arial;letter-spacing:.18em;color:#b2c6c4}
+#play{border:1px solid #ffffff52;border-radius:5px;padding:.55em 1.12em;font-size:13px;color:white}
+#play:hover{color:#ffcd79;border-color:#ffcd79}
+.head{display:flex;justify-content:space-between;gap:2em;align-items:flex-end;padding:30px 0 21px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,2.7vw,42px);line-height:1.2;font-weight:760;letter-spacing:.02em;margin:.12em 0 .21em}
+.kicker{color:#657671;font:700 11px/1.6 Arial;letter-spacing:.17em}
+.head p{max-width:680px;color:#556966}
+.amount{text-align:right;color:#526d69;white-space:nowrap;font:13px 'Segoe UI','Microsoft YaHei UI',sans-serif}
+.amount b{display:block;font:500 33px/1.15 Bahnschrift,Arial;letter-spacing:-.025em;color:#203d39}
+nav{justify-content:flex-start;gap:clamp(8px,2.35vw,44px);border-bottom:1px solid #c3cbc3;margin-bottom:21px}
+nav button{font-size:16px;color:#53645d;padding:.63em .1em .93em;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
+nav i{font:600 12px Arial;margin-right:.55em;color:#82928e}
+nav button.on,nav button:hover{color:#152c2a;border-color:#ca6c39}
+nav button.on i{color:#b3582d}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:17px}
+.card{border-radius:9px;border:1px solid #d1d6cc;text-align:left;background:#fcfcf9;padding:15px 21px 13px;transition:background .15s}
+.card:hover{border-color:var(--c)}
+.card.on{background:#1e3535;color:#fffef8;border-color:#1e3535;box-shadow:0 3px 12px #19302716}
+.card .dot,.dot{display:inline-block;width:.72em;height:.72em;border-radius:50%;background:var(--c);margin-right:.58em}
+.card small{font-size:13px;opacity:.72}
+.card strong{font:500 clamp(26px,2.57vw,43px)/1.25 Bahnschrift,Arial;letter-spacing:-.025em}
+.card em{font:500 .45em/1.5 'Segoe UI',sans-serif;letter-spacing:0;margin-left:.43em}
+.card span:last-child{font-size:13px;opacity:.79}
+.panes{display:grid;grid-template-columns:1.16fr 1fr;gap:17px}
+.panel{background:#fff;border-radius:10px;border:1px solid #d7d9d1;padding:19px 22px;min-width:0}
+h2{font-size:18px;font-weight:700}
+#read{color:#697d79;font:500 14px Bahnschrift,'Microsoft YaHei UI',sans-serif}
+#chart{display:block;width:100%;height:clamp(246px,21vw,363px);margin:9px 0 3px;cursor:crosshair;touch-action:pan-y}
+#legend{display:flex;justify-content:space-evenly;gap:12px;flex-wrap:wrap;min-height:26px}
+#legend span{white-space:nowrap;font-size:13px;color:#3d5450}
+#legend b{font:500 15px Bahnschrift,Arial;margin-left:.64em}
+#download{color:#116f66;font-weight:650;font-size:14px}
+#download:hover{text-decoration:underline}
+.shot{position:relative;width:100%;display:block;border-radius:6px;overflow:hidden;background:#162929;margin-top:13px;cursor:zoom-in}
+.shot img,#zoom img{display:block;width:100%}
+.shot span{position:absolute;right:.78em;bottom:.78em;width:2em;height:2em;display:grid;place-items:center;background:#0009;color:white;border:1px solid #fff5;border-radius:4px;font-weight:700}
+#info{color:#516963;margin-top:10px;font-size:13px}
+.notes{margin:17px 0 23px;border-left:4px solid #c06c35;background:#e6ebe5;padding:16px 21px;display:flex;gap:22px;align-items:baseline}
+.notes b{white-space:nowrap}.notes p{color:#455952}
+details{border-top:1px solid #cbd1c7;padding:15px 0;font-size:15px}
+summary{font-size:18px;cursor:pointer;font-weight:700}
+article{padding:18px 0;line-height:1.9;font-size:14px}
+article h2{font-size:23px;margin:1.45em 0 .7em}
+article h3{margin:1.45em 0 .4em}article p{max-width:94ch;margin:1em 0}
+.scroll{max-width:100%;overflow:auto;background:#fff;border:1px solid #d8ddd3;border-radius:6px;margin:14px 0}
+table{border-collapse:collapse;min-width:100%}th,td{padding:.63em .92em;border-bottom:1px solid #e2e5df;text-align:right;white-space:nowrap}
+th{color:#fff;background:#263f3e}tr:nth-child(even){background:#f6f8f3}th:first-child,td:first-child{text-align:left}
+footer{padding:12px 0 35px;border-top:1px solid #cbd1c7;font-size:13px;color:#647672}
+#zoom{border:none;padding:0;width:min(95vw,calc(92vh * 16/9));background:none;cursor:zoom-out}
+#zoom::backdrop{background:#03090bf2}
+@media(max-width:940px){.panes{grid-template-columns:1fr}.head{padding-top:24px}.cards{gap:9px}.card{padding:12px}.card .row{display:block}.card span:last-child{display:block}.card .line{flex-wrap:wrap}nav{overflow:auto;gap:23px}#chart{height:305px}}
+@media(max-width:600px){body{font-size:14px}.amount,.key small,header small{display:none}.head{padding-top:19px}header>div{height:58px}nav{gap:19px}nav button{font-size:14px}nav i{display:none}.cards{gap:5px}.card{padding:10px 7px}.card span:last-child{font-size:11px}.card small{font-size:11px}.card strong{font-size:23px}.card em{font-size:.48em}.card .dot{margin-right:.35em}.card .line{display:block}.card .line b{font-size:13px;display:block}.panel{padding:13px}.notes{display:block;padding:13px}.notes p{margin-top:.5em}#legend{justify-content:space-between;gap:6px}#legend span{font-size:11px}#legend b{font-size:13px;margin-left:.4em}#chart{height:232px}}
+@media print{header button,nav,#download,#zoom,.shot span,#play{display:none}.panes{grid-template-columns:1fr 1fr}body{background:white}tr,.panel{break-inside:avoid}article{font-size:11px}th,td{padding:.42em}}
+#driveGo{border-bottom:1px solid #dba156;color:#ffd08a;font-weight:650;font-size:14px;padding:5px 0;margin-right:1.15em}
+#driving{scroll-margin-top:25px;margin:22px 0 24px;border:1px solid #253c3c;border-radius:16px;background:#13292c;color:#f2f1e9;padding:clamp(16px,2.35vw,35px);--a:#7ce4d1;--b:#ffb371}
+#driving .kicker{color:#a5c4c3}
+#driving h2{font-size:clamp(23px,2.15vw,34px);letter-spacing:.015em;padding:.12em 0}
+.dhead,.dselect,.frameplay,.racebuttons,.versus,.dend{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dhead{margin-bottom:20px}
+#driving p{color:#bfcece;line-height:1.7}
+#driving button,#driving select,#traceExport{padding:.5em .86em;border:1px solid #73979766;background:#244043;color:#f6f3ed;border-radius:6px;font-weight:600;white-space:nowrap;cursor:pointer;font-size:14px}
+#driving select{font-family:inherit;min-height:39px}
+#driving button:hover,#driving select:hover,#traceExport:hover{border-color:var(--a)}
+#driving #runDrift{color:#0d262b;background:var(--a);font-weight:750;min-width:5.5em}
+.drivestage{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(360px,1fr);gap:clamp(18px,2.8vw,39px);align-items:stretch}
+#driftMap{border:1px solid #89b3b437;border-radius:10px;display:block;width:100%;height:clamp(331px,27vw,460px);background:#0d2024}
+.frameplay{margin-top:18px}
+.frameplay input{accent-color:var(--a);flex:1 1 0;width:0;cursor:ew-resize}
+#fTime{font:600 14px Bahnschrift,Arial;min-width:4.4em;text-align:right}
+.racebuttons{display:flex;justify-content:flex-start;flex-wrap:wrap;margin-top:12px;gap:.53em}
+.racebuttons button{font-size:13px!important;padding:.42em .77em!important}
+.versus{border-bottom:1px solid #759fa244;margin-bottom:6px}
+.v-stat{width:46%;position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 0 16px}
+.v-stat canvas{max-width:100%;width:87px;height:87px}
+.v-stat b{font-size:16px;font-weight:700;color:var(--a)}
+.v-stat:last-child b{color:var(--b)}
+#vstat>div{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:5px;text-align:center;padding:.54em 0;border-bottom:1px solid #66838540}
+#vstat span{font-size:13px;color:#b9cdcb}
+#vstat b{color:var(--a);font-weight:650;font-size:clamp(16px,1.33vw,23px);white-space:nowrap}
+#vstat b:last-child{color:var(--b)}
+#driving #delta{margin-top:13px;color:#fff3d4;font-weight:500;font-size:15px}
+#brakeSplit{color:#bcd0ce;font-size:14px;margin-top:9px}
+#brakeSplit strong{color:#ffca95;white-space:nowrap}
+.dend{margin-top:22px;padding-top:19px;border-top:1px solid #ffffff2b}
+.dend p{max-width:935px;font-size:13px}
+@media(max-width:900px){.drivestage{grid-template-columns:1fr}.dhead,.dend{align-items:flex-start;flex-direction:column}.drivestage .v-stat{flex-direction:row;justify-content:center}.v-stat canvas{width:57px;height:57px}#driftMap{height:370px}.dselect{justify-content:flex-start;flex-wrap:wrap;gap:8px}}
+@media(max-width:570px){#driving{padding:14px;border-radius:10px}#driving h2{font-size:22px}.dselect select{font-size:13px!important}#driveGo{font-size:12px;margin-right:10px}#play{padding:.45em .65em;font-size:12px}header>div>b{font-size:14px;letter-spacing:.04em;gap:.35em}header>div>b span{font-size:18px}header svg{width:28px}.racebuttons{gap:5px}.racebuttons button{font-size:12px!important;padding:.42em .52em!important}#driftMap{height:302px}.v-stat b{font-size:14px}#vstat span{font-size:12px}}
+</style></head>
+<body>
+<header><div><b><svg viewBox="0 0 54 31" aria-hidden="true"><path d="M1 27 17 5l6 8L31 1l22 26h-8L31 10 16 27H9l10-12-2-3-10 15z" fill="#efb058"/><path d="m21 27 10-12 10 12h-7l-3-5-4 5z" fill="#e3f0e8"/></svg>向西 <span>318</span></b><small>WESTBOUND　 /　 PHYSICS LOG</small><div><a id="driveGo" href="#driving">反打轨迹对比 ↓</a><a id="play" href="向西318.html">打开游戏　↗</a></div></div></header>
+<main>
+<div class="head"><div><div class="kicker">G318　 ·　 游戏物理测试</div><h1 id="headline"></h1><p id="sub"></p></div><div class="amount"><b id="count"></b>正式版实测采样点</div></div>
+<nav id="tabs" aria-label="试验项目"></nav>
+<section class="cards" aria-label="选择工况"></section>
+<div class="panes">
+<section class="panel">
+<div class="line"><h2 id="axis"></h2><span id="read"></span></div>
+<canvas id="chart" tabindex="0" aria-label="对照曲线，用左右方向键或移动指针读数"></canvas>
+<div id="legend"></div>
+</section>
+<section class="panel">
+<div class="line"><h2 id="capture"></h2><a id="download" download>下载 CSV　↓</a></div>
+<button class="shot" aria-label="放大游戏截图"><img id="frame"><span>⤢</span></button><p id="info"></p>
+</section>
+</div>
+<div class="notes"><b>怎么复测</b><p id="notes"></p></div>
+<section id="driving" aria-labelledby="dh">
+ <div class="dhead"><div><div class="kicker">F6　/　驾驶练习　　 65 KM/H</div><h2 id="dh">车尾滑出去，反打能收回来吗？</h2><p>同一辆车以相同车速右转、拉手刹、补油。松开右转键后，只有青色车向左反打。</p></div>
+ <div class="dselect"><select id="vcar" aria-label="练习车型"><option value="0">远征 4×4 · 四驱</option><option value="1" selected>流星 GT · 后驱</option></select><select id="vsurface" aria-label="地面"><option>干地</option><option>湿地</option><option>雪地</option></select></div></div>
+ <div class="drivestage">
+  <div>
+   <canvas id="driftMap" aria-label="两辆车从相同起点出发，俯视轨迹对比"></canvas>
+   <div class="frameplay"><button id="runDrift">播放</button><input type="range" id="dtime" min="0" max="120" step="1" value="120" aria-label="反打试验时间"><output id="fTime"></output></div>
+   <div class="racebuttons"><button data-mark="0">起步</button><button data-mark="10">拉手刹</button><button data-mark="26">反打</button><button data-mark="peak">最大侧滑</button><button data-mark="120">4 秒后</button></div>
+  </div>
+  <div>
+   <div class="versus"><div class="v-stat"><canvas width="224" height="224" aria-hidden="true"></canvas><b>左打方向</b></div><div class="v-stat"><canvas width="224" height="224" aria-hidden="true"></canvas><b>不反打</b></div></div>
+   <div id="vstat"></div><p id="delta"></p><div id="brakeSplit"></div>
+  </div>
+ </div>
+ <div class="dend"><p>在游戏里按 F6，H 看示范，J 自己跟练。这里取自同源调试版的脚本驾驶记录，空载、900°、公路辅助，播放速度为 0.5 倍，每 3 个物理步显示 1 帧。侧滑角表示车头和实际行进方向的夹角。下方长报告给出了输入时刻与两版刹车对比。</p><a id="traceExport" download>下载轨迹 CSV　↓</a></div>
+</section>
+<details><summary>展开完整物理报告与回归检查</summary><article><!--REPORT--></article></details>
+</main>
+<dialog id="zoom" aria-label="点击或按 Esc 返回"><img alt="试验截帧原图"></dialog>
+<footer>上方六项试验取自 18 次离线正式版记录。画面为实测结束时的截图，曲线来自游戏导出的 CSV。长报告中的批量检查在同源调试版中运行。车辆参数为游戏设定，不能据此判断真实车辆性能或行车安全。</footer>
+<script>
+const samples=/*SAMPLES*/
+const $=s=>document.querySelector(s)
+const groups=[
+ ['制动距离','同样的初速，刹车要多远？','越野车从 80 km/h 开始全力制动。计入滚阻、风阻和成都路段纵坡，未计反应时间。',['干燥柏油','湿滑柏油','压实雪面'],'纵向车速','km/h','F8 选“制动距离”，越野车、80 km/h、额外载荷 0 kg，分别选择三种路面。图中横轴是从开始制动算起的时间。'],
+ ['碰撞冲量','撞上不同目标，车身如何响应？','以 80 km/h 起步滑行。负车速表示反弹，偏撞会让车辆转动。卡片显示法向冲量。',['固定壁','迎面货车','偏置追尾'],'纵向车速','km/h','F8 选“碰撞冲量”，越野车、80 km/h、额外载荷 0 kg。货车迎面速度为 30 km/h，静止轿车的横向错位为 1.5 米。'],
+ ['抛体运动','从离地到触地，重力如何起作用？','以各自起点为零高度，比较羽箭、人物和车身的垂直位移。卡片显示飞行或下落时间。',['羽箭试射','助跑起跳','整车跌落'],'相对高度','m','F8 选“抛体运动”，分别设置羽箭仰角 5°、助跑起跳与 8 米高整车跌落。车辆触地后继续记录悬挂回弹。'],
+ ['弯道抓地','会沿着黄线，还是冲出弯道？','以 80 km/h 定速转弯，目标半径 65 米。外偏指车辆中心到圆心的距离减去目标半径。',['干燥柏油','湿滑柏油','压实雪面'],'弯道外偏','m','F8 选“弯道抓地”，选择越野车、80 km/h、65 米，分别自动实测。想自己控车，选“手动试驾”，用 WASD 和空格。'],
+ ['坡道起步','雪坡上，手刹和脚刹有什么区别？','车头朝上坡，纵坡为 19%。从静止开始，负位移表示车向后滑，卡片为四秒末的有向位移。',['松开制动','只拉手刹','踩住脚刹'],'沿坡位移','m','F8 选“坡道起步”，将额外载荷设为 0 kg、压实雪面、坡度 19%。手动试驾时按 S 脚刹、空格手刹，按 W 起步。'],
+ ['前车急刹','晚一点刹车，结果差多少？','两车初速 80 km/h，净距 25 米。前车在第 1.5 秒急刹，后车以三种延迟制动。卡片显示最小净距。',['延迟 0.5 秒','延迟 1 秒','延迟 1.6 秒'],'两车净距','m','F8 选“前车急刹”，后车选越野车、干地、额外载荷 0 kg。自动试验改变延迟。手动试驾时看到前车刹车灯亮就按住 S。结束按 R，点事件标记回看。']
+]
+const cols=['#dd783c','#168e8c','#7474cc']
+const note=(g,s,i)=>{
+ const a=s.read
+ if(g===0)return [a[1],'m',a[2]+' s',a[3]+' g 峰值']
+ if(g===1)return [a[2],'kN·s',a[1]+' km/h 碰后',a[3]+' rad/s']
+ if(g===2)return [a[2],'s',i===2?'8 m 落差':'水平 '+a[0]+' m',i===2?'触地 '+a[1]+' m/s':'最高 '+a[1]+' m']
+ if(g===5){
+  const r=s.csv.trim().split(/\r?\n/).slice(1).map(q=>q.split(','))
+  const event=r.find(row=>+row[23]>0)
+  return [a[2],'m',event?'追尾':'停车',event?'速差 '+(Number(event[34])*3.6).toFixed(1)+' km/h':'反应 '+Number(r.at(-1)[33]).toFixed(2)+' m']
+ }
+ if(g===3)return [a[1],'m',a[2]+' g',i?'外轮越线':'未越线']
+ return [a[1],'m',a[0]+' km/h',a[2]+' s']
+}
+let tab=0,pick=0,series=[],xmax=0,xread=0,xLabel='',downloadURL
+const panel=$('#chart'),ctx=panel.getContext('2d')
+const selectCase=i=>{
+ pick=i
+ const a=series[i]
+ for(const [j,el] of [...document.querySelectorAll('.card')].entries()){
+  el.classList.toggle('on',i===j);el.setAttribute('aria-pressed',i===j)
+ }
+ $('#frame').src='data:image/jpeg;base64,'+a.img
+ $('#capture').textContent=groups[tab][3][i]+'　·　实机'
+ $('#frame').alt=$('#capture').textContent
+ $('#info').textContent=a.result
+ const link=$('#download')
+ if(downloadURL)URL.revokeObjectURL(downloadURL)
+ link.href=downloadURL=URL.createObjectURL(new Blob(['\uFEFF'+a.csv],{type:'text/csv;charset=utf-8'}))
+ link.download='向西318-'+groups[tab][0]+'-'+groups[tab][3][i]+'.csv'
+ plot()
+}
+const switchTab=k=>{
+ tab=k
+ const [name,title,sub,cases,axis,unit,help]=groups[k]
+ const arr=samples.filter(a=>a.index===k)
+ xLabel=k===3?'m':'s'
+ series=arr.map(a=>{
+  const data=a.csv.trim().split(/\r?\n/).slice(1).map(s=>s.split(',')).map(r=>[+r[k===3?21:7],k<=1?r[12]*3.6:+r[[12,12,11,22,21,29][k]]])
+  return {...a,data}
+ })
+ xmax=Math.max(...series.map(a=>a.data.at(-1)[0]))
+ xread=xmax*([.22,.49,.38,.71,.79,.74][k])
+ for(const [i,el] of [...$('#tabs').children].entries()){
+  el.classList.toggle('on',i===tab);el.setAttribute('aria-pressed',i===tab)
+ }
+ $('#headline').textContent=title;$('#sub').textContent=sub;$('#notes').textContent=help
+ $('#axis').textContent=axis+'　/　'+unit
+ $('.cards').innerHTML=arr.map((s,i)=>{
+  const [v,u,info,tip]=note(k,s,i)
+  return '<button class="card" style="--c:'+cols[i]+'"><div class="line"><b><i class="dot"></i>'+cases[i]+'</b><small>'+info+'</small></div><div class="row"><strong>'+v+'<em>'+u+'</em></strong><span>'+tip+'</span></div></button>'
+ }).join('')
+ ;[...$('.cards').children].forEach((b,i)=>b.onclick=()=>selectCase(i))
+ selectCase([0,1,2,1,1,2][k])
+}
+function interpolate(d,x){
+ if(x>d.at(-1)[0]+.000001)return null
+ let i=0,j=d.length-1
+ while(i<j-1){const mid=(i+j)>>1;if(d[mid][0]<x)i=mid;else j=mid}
+ const [a,u]=d[i],[b,v]=d[j]
+ return u+(v-u)*((x-a)/(b-a||1))
+}
+function plot(){
+ const g=ctx,r=panel.getBoundingClientRect(),W=r.width,H=r.height
+ if(W<150||!series.length)return
+ const dpr=Math.min(3,devicePixelRatio||1)
+ if(panel.width!==Math.round(W*dpr)||panel.height!==Math.round(H*dpr)){
+  panel.width=Math.round(W*dpr);panel.height=Math.round(H*dpr)
+ }
+ g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H)
+ const left=43,top=19,w=W-left-18,h=H-top-36
+ const ys=series.flatMap(q=>q.data.map(t=>t[1]))
+ let lo=Math.min(...ys,0),hi=Math.max(...ys,0)
+ const diff=hi-lo||1
+ const step=[1,2,2.5,5,10].map(m=>m*Math.pow(10,Math.floor(Math.log10(diff/4)))).find(n=>n>=diff/4)
+ hi=Math.ceil(hi/step)*step;lo=Math.floor(lo/step)*step
+ const X=x=>left+x*w/xmax,Y=y=>top+h*(hi-y)/(hi-lo||1)
+ const line=(x,y,X,Y,col,width=1)=>{g.strokeStyle=col;g.lineWidth=width;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()}
+ const label=(t,x,y,align='center')=>{g.textAlign=align;g.textBaseline='middle';g.font='12px Segoe UI, sans-serif';g.fillStyle='#5d7372';g.fillText(t,x,y)}
+ for(let y=lo;y<=hi+.00001;y+=step){
+  line(left,Y(y),left+w,Y(y),Math.abs(y)<1e-7?'#859a99':'#dce6e0')
+  label(String(+y.toFixed(2)),left-10,Y(y),'right')
+ }
+ const tick=tab===3?20:xmax>5?1:xmax>2?.5:.25
+ const labels=tick*((w<430)?2:1)
+ for(let x=0;x<=xmax+1e-6;x+=labels){
+  label(String(+x.toFixed(2))+' '+xLabel,X(x),top+h+21)
+ }
+ for(let j=0;j<3;j++){
+  const i=(pick+1+j)%3,d=series[i].data
+  g.strokeStyle=cols[i];g.lineWidth=i===pick?3.5:2.4;g.globalAlpha=i===pick?1:.80
+  g.lineJoin=g.lineCap='round'
+  g.beginPath();d.forEach(([x,y],n)=>n?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y)));g.stroke();g.globalAlpha=1
+  const [x,y]=d.at(-1);dot(X(x),Y(y),cols[i],3.1)
+ }
+ function dot(x,y,color,r){
+  g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fillStyle=color;g.fill()
+  g.lineWidth=1.6;g.strokeStyle='#fff';g.stroke()
+ }
+ g.setLineDash([3,4]);line(X(xread),top,X(xread),top+h,'#657e80');g.setLineDash([])
+ $('#read').textContent=(tab===3?'行驶 ':'时刻 ')+xread.toFixed(2)+' '+xLabel
+ $('#legend').innerHTML=series.map((s,i)=>{
+  const y=interpolate(s.data,xread)
+  if(y!==null)dot(X(xread),Y(y),cols[i],5.1)
+  return '<span style="--c:'+cols[i]+'"><i class="dot"></i>'+groups[tab][3][i]+'<b>'+(y===null?'结束':y.toFixed(2))+'</b></span>'
+ }).join('')
+}
+panel.onpointermove=panel.onpointerdown=e=>{
+ const r=panel.getBoundingClientRect()
+ xread=Math.max(0,Math.min(xmax,(e.clientX-r.left-43)*xmax/(r.width-61)));plot()
+}
+panel.onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
+ e.preventDefault();xread=e.key==='Home'?0:e.key==='End'?xmax:Math.max(0,Math.min(xmax,xread+(e.key==='ArrowLeft'?-1:1)*xmax/100));plot()
+}
+$('.shot').onclick=()=>{$('#zoom img').src=$('#frame').src;$('#zoom').showModal()}
+$('#zoom').onclick=()=>$('#zoom').close()
+$('#count').textContent=samples.reduce((a,q)=>a+q.csv.trim().split('\n').length-1,0).toLocaleString('en-US')
+groups.forEach(([name],i)=>{
+ const btn=document.createElement('button');btn.innerHTML='<i>0'+(1+i)+'</i>'+name
+ btn.onclick=()=>switchTab(i);$('#tabs').append(btn)
+})
+switchTab(0)
+new ResizeObserver(plot).observe(panel)
+</script>
+<script>
+;(()=>{
+ const {traces,brakes}=/*TRACES*/
+ const v=$('#vcar'),s=$('#vsurface'),view=$('#driftMap'),g=view.getContext('2d')
+ const wheels=Array.from(document.querySelectorAll('.v-stat canvas'),n=>n.getContext('2d'))
+ const time=$('#dtime'),go=$('#runDrift'),exportLink=$('#traceExport')
+ const hues=['#7ce4d1','#ffb371'],deg=Math.PI/180
+ let clips,peak,timer=0,source=0,rt=0,tracks=''
+ const stats=[['车速','km/h',4],['方向盘','°',5],['车身侧滑','°',6],['车头朝向','°',3]]
+ $('#vstat').innerHTML=stats.map(([k])=>'<div><b></b><span>'+k+'</span><b></b></div>').join('')
+ const values=$('#vstat').querySelectorAll('b')
+ function wheel(d,r,k){
+  d.clearRect(0,0,224,224);d.save();d.translate(112,112);d.rotate(r*deg)
+  const line=(x,y,u,v,color,w)=>{d.lineWidth=w;d.strokeStyle=color;d.beginPath();d.moveTo(x,y);d.lineTo(u,v);d.stroke()}
+  const ring=(r,w,c)=>{d.beginPath();d.arc(0,0,r,0,2*Math.PI);d.strokeStyle=c;d.lineWidth=w;d.stroke()}
+  const c=hues[k]
+  ring(94,21,'#081619');ring(94,13,c)
+  line(-92,-13,0,9,c,16);line(0,9,92,-13,c,16);line(0,15,0,91,c,16)
+  ring(19,25,'#11282a');ring(25,5,c);line(0,-106,0,-82,'#ffffff',10)
+  d.restore()
+ }
+ function map(){
+  if(!clips)return
+  const w=view.clientWidth,h=view.clientHeight,d=Math.min(2,window.devicePixelRatio||1)
+  if(w<3||h<3)return
+  const W=Math.round(w*d),H=Math.round(h*d)
+  if(view.width!==W||view.height!==H){view.width=W;view.height=H}
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h)
+  const pts=clips.flat(),x0=Math.min(...pts.map(x=>x[1])),x1=Math.max(...pts.map(x=>x[1])),y1=Math.max(...pts.map(x=>x[2]))
+  const a=Math.min((w-73)/(x1-x0),(h-62)/y1)
+  const ox=(w-a*(x0+x1))/2,oy=(h+a*y1)/2
+  const X=p=>ox+a*p[1],Y=p=>oy-a*p[2]
+  function line(x,y,u,z,c,zs=1){g.beginPath();g.moveTo(x,y);g.lineTo(u,z);g.lineWidth=zs;g.strokeStyle=c;g.stroke()}
+  for(let x=ox%(5*a);x<w;x+=5*a)line(x,0,x,h,'#234144')
+  for(let y=oy%(5*a);y<h;y+=5*a)line(0,y,w,y,'#234144')
+  g.setLineDash([5,7]);line(ox,oy,ox,0,'#5c7478');g.setLineDash([])
+  g.fillStyle='#bdd2cf';g.font='12px "Microsoft YaHei UI",sans-serif'
+  g.fillText('前进 ↑',15,24);g.fillText('起点',ox>64?ox-52:ox+23,oy+4)
+  line(w-5*a-17,h-23,w-17,h-23,'#bdcfcb',2)
+  for(let j of [0,1])line(w-5*a*j-17,h-26,w-5*a*j-17,h-20,'#bdcfcb')
+  g.fillText('5 m',w-5*a-17,h-31)
+  const i=+time.value
+  for(let n=1;n>=0;n--){
+   const series=clips[n]
+   g.save();g.strokeStyle=hues[n];g.lineJoin='round';g.lineCap='round'
+   for(let mode=0;mode<2;mode++){
+    g.globalAlpha=mode?1:.43;g.lineWidth=mode?(n?4.5:2.82):1.5;g.setLineDash(mode?[]:[3,6]);g.beginPath()
+    for(let j=0;j<=(mode?i:120);j++){const p=series[j];g.lineTo(X(p),Y(p))}
+    g.stroke()
+   }
+   g.restore()
+  }
+  for(let n=1;n>=0;n--){
+   const p=clips[n][i],c=hues[n],size=Math.max(4.6,Math.min(9,a))
+   g.save();g.translate(X(p),Y(p));g.rotate(deg*p[3]);g.scale(size,size)
+   if(n&&i<24)g.globalAlpha=.64
+   g.fillStyle=c;g.strokeStyle='#092224';g.lineWidth=.21
+   g.beginPath();g.roundRect(-1.03,-2.18,2.06,4.36,.42);g.fill();g.stroke()
+   g.fillStyle='#153332';g.fillRect(-.82,-1.08,1.64,.82);g.fillRect(-.81,.83,1.62,.49)
+   g.fillStyle='#fff5de';g.fillRect(-.82,-1.91,.58,.29);g.fillRect(.24,-1.91,.58,.29)
+   g.fillStyle=c;g.beginPath();g.moveTo(0,-3.75);g.lineTo(.62,-2.64);g.lineTo(-.62,-2.64);g.closePath();g.fill()
+   g.restore()
+  }
+ }
+ function draw(){
+  const i=+time.value,points=clips.map(f=>f[i])
+  $('#fTime').textContent=points[0][0].toFixed(2)+' s'
+  for(let k=0;k<2;k++){
+   const p=points[k];wheel(wheels[k],p[5],k)
+   stats.forEach(([,unit,j],row)=>{
+    const y=p[j],val=(j===5?(Math.abs(y)<.5?'':y<0?'左 ':'右 ')+Math.round(Math.abs(y)):j===4?y.toFixed(1)+' ':Math.abs(y).toFixed(1))
+    values[row*2+k].textContent=val+unit
+   })
+  }
+  const rot=points[1][3]-points[0][3],vel=points[0][4]-points[1][4]
+  $('#delta').textContent=i<24?'两辆车同步入弯。0.78 秒后，青色车开始反打。':'此时，反打组的车头向右'+(rot>=0?'少':'多')+'转了 '+Math.abs(rot).toFixed(1)+'°，车速'+(vel>=0?'高':'低')+' '+Math.abs(vel).toFixed(1)+' km/h。'
+  map()
+ }
+ function stop(){cancelAnimationFrame(timer);timer=0;go.textContent=+time.value===120?'重放':'播放'}
+ function tick(t){
+  time.value=Math.min(120,source+Math.floor((t-rt)*.015))
+  draw()
+  if(+time.value>=120)stop()
+  else timer=requestAnimationFrame(tick)
+ }
+ go.onclick=()=>{
+  if(timer){stop();return}
+  if(+time.value===120)time.value=0
+  source=+time.value;rt=performance.now();go.textContent='暂停'
+  timer=requestAnimationFrame(tick)
+ }
+ time.oninput=()=>{stop();draw()}
+ for(const b of document.querySelectorAll('[data-mark]'))b.onclick=()=>{
+  time.value=b.dataset.mark==='peak'?peak:b.dataset.mark;stop();draw()
+ }
+ function loadPair(){
+  const q=+v.value,m=s.selectedIndex
+  clips=[1,0].map(k=>traces.find(([a,b,c])=>a===q&&b===m&&c===k)[3])
+  peak=clips[0].reduce((best,x,i,all)=>Math.abs(x[6])>Math.abs(all[best][6])?i:best,0)
+  const bd=k=>brakes.find(([a,b,c])=>a===q&&b===m&&c===k)[4].toFixed(2)
+  $('#brakeSplit').innerHTML='同车同路面，另从 80 km/h 直线刹停。按住 S 用了 <strong>'+bd('S')+' m</strong>，Shift + S 用了 <strong>'+bd('FS')+' m</strong>。'
+  if(tracks)URL.revokeObjectURL(tracks)
+  const names=['时间_s','横向_m','前向_m','车头朝向_deg','车速_kmh','方向盘_deg','车身侧滑_deg','油门','脚刹压力','手刹锁止','转速_rpm','挡位','横摆速率_deg_s']
+  const lines=[['输入',...names],...clips.flatMap((a,n)=>a.map(p=>[n?'不反打':'反打',...p]))]
+  tracks=URL.createObjectURL(new Blob(['\ufeff'+lines.map(r=>r.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}))
+  exportLink.href=tracks
+  exportLink.download='向西318-'+(q?'流星GT':'远征4x4')+'-'+s.options[m].text+'-反打对比.csv'
+  stop();draw()
+ }
+ v.onchange=s.onchange=loadPair
+ new ResizeObserver(map).observe(view)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+ loadPair()
+})()
+</script>
+</body></html>

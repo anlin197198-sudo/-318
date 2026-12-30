@@ -1,0 +1,285 @@
+<div id="fx"></div>
+<div id="vignette"></div>
+<div id="garageShade"></div>
+<div id="cockpit" hidden>
+ <div class="pillar left"></div><div class="pillar right"></div>
+ <div id="rearMirror"></div><canvas id="instruments"></canvas>
+</div>
+<div id="loading"><div>向西 <i>318</i></div><span id="loadMsg">正在准备旅程</span></div>
+<div id="front" class="screen" hidden>
+ <header class="edge"><div class="brand"><svg viewBox="0 0 54 30"><path d="M1 26 17 5l5 7L29 2l20 24H37l-8-11-4 6-4-4-6 9Z M29 7l-5 7 4-2 3 2 4-1Z" fill-rule="evenodd" fill="currentColor"/></svg><b>山野放映</b><span>ROAD TRIP</span></div>
+ <div class="corners"><button id="tryDrive">练车场　<kbd>F6</kbd></button><button id="supplyGo" data-go="satchel">背包与炊事　<kbd>Tab</kbd></button><button id="physicsGo" data-go="lab">物理试验场　<kbd>F8</kbd></button><button class="icon" data-go="sound" aria-label="声音" title="声音"></button><button class="icon" data-go="fullscreen" aria-label="全屏" title="全屏 · Alt + Enter"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div></header>
+ <main class="titlePane">
+  <div class="eyebrow"><span class="dashMark"></span>W E S T B O U N D</div>
+  <h1><span>向西</span><svg viewBox="0 0 267 110" aria-label="318"><g fill="currentColor" fill-rule="evenodd"><path d="M29 4H96L90 29 65 46Q84 45 78 66L73 85Q68 104 48 104H0L6 81H43L47 64H21L25 48 58 26H23Z"/><path d="M126 4H153L128 104H98L116 33 96 40 102 17Z"/><path d="M188 4H239Q259 4 254 23L250 39Q248 50 235 53Q246 56 243 70L239 86Q235 104 216 104H166Q147 104 152 86L156 69Q159 56 172 53Q161 49 164 40L168 23Q172 4 188 4ZM197 26 193 43H220L224 26ZM188 63 183 82H210L215 63Z"/></g></svg></h1>
+  <div class="tagline">川 藏 公 路 旅 行 <em></em> 成都 &nbsp;—&nbsp; 拉萨</div>
+  <nav class="stack" id="menuButtons">
+    <button class="mainAction" data-go="start"><svg viewBox="0 0 16 18"><path fill="currentColor" d="M2 1 15 9 2 17Z"/></svg><b id="startName">开始旅程</b><kbd>Enter ↵</kbd></button>
+    <button data-go="cast"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg>山野档案<kbd>O</kbd></button>
+    <button data-go="wild"><svg viewBox="0 0 24 24"><path d="m2 20 7-13 3 6 4-10 6 17ZM6 13l3 2 2-2m3-5 2 2 2-2"/></svg>山野探索<kbd>I</kbd></button>
+    <button data-go="map"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2Z M9 3v15m6-12v15"/></svg>路线地图<kbd>M</kbd></button>
+    <button data-go="config"><svg viewBox="0 0 24 24"><path d="M4 11 6 5h12l2 6 1 2v6h-3v-2H6v2H3v-6ZM4 11h16M6 14h3m6 0h3"/></svg>车库与设置<kbd>G</kbd></button>
+    <button data-go="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8c-1 .4-1 1-1 2.2m0 1.5v1.9"/></svg>操作指南<kbd>H</kbd></button>
+  </nav>
+ </main>
+ <footer class="edge lower"><div class="indexTxt" id="saveLabel">全程 14 段 &nbsp; / &nbsp; 15 个站点</div>
+ <div class="loc"><i class="geoPin"></i><span>然乌湖畔</span><small>RANWU LAKE</small></div></footer>
+</div>
+<section id="satchel" class="overlay" hidden></section>
+<div id="lab" class="overlay" hidden></div>
+<section id="proving" hidden>
+ <header><b id="benchTitle"></b><nav><button id="padStop" hidden>结束记录　↵</button><button id="benchFreeze">暂停　P</button><button id="benchNext" hidden>单步　.</button><button id="benchReview" hidden>逐帧回看　R</button><button id="benchCsv" disabled>导出 CSV</button><button id="benchReturn"></button></nav></header>
+ <svg id="filmVector" aria-hidden="true" style="display:none"><defs><marker id="filmTip" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6 L1.4 3Z" fill="#ffd06f"/></marker></defs><path id="filmArrow" stroke="#ffd06f" stroke-width="4" fill="none" marker-end="url(#filmTip)"/><circle id="filmDot" r="6.5" stroke="#ffd06f" fill="#2a352d" stroke-width="3"/></svg>
+ <section id="filmPanel" aria-label="三维逐帧回看" hidden>
+  <div class="filmBar"><div id="filmFacts"><strong id="filmValue0"></strong><span id="filmValue1"></span><span id="filmValue2"></span><span id="filmValue3"></span></div><div id="filmMarks"></div></div>
+  <div class="filmBar rail"><button id="filmPlay">播放</button><button id="filmBack" aria-label="上一帧">‹</button><button id="filmNext" aria-label="下一帧">›</button>
+   <input type="range" id="filmTime" min="0" value="0" step="1" aria-label="回看进度"><time id="filmClock"></time><button id="filmSpeed">0.25×</button><button id="filmView">侧向　C</button>
+  </div>
+  <small id="filmGuide"></small>
+ </section>
+ <div id="skidRead" hidden>
+  <div id="padTouch"><button data-hold="KeyA">◀</button><button data-hold="KeyD">▶</button><b></b><button data-hold="Space">手刹</button><button data-hold="KeyS">刹车</button><button data-hold="KeyW">油门</button></div>
+  <article class="padLeft">
+   <div class="padMap"><canvas id="padPlan" width="368" height="274"></canvas><b>318</b></div>
+   <div id="padRoad"></div><div id="padRecord"></div>
+  </article>
+  <article class="padRight">
+   <div class="padRow"><b id="padMode"></b><em id="padGrip"></em><small id="padTach"></small></div>
+   <div class="padV"><b id="padSpeed">0</b> km/h <strong id="padGear">P</strong></div>
+   <div class="padLine"><i id="padRev"></i></div>
+   <div class="padRow meter"><span>方向盘<b id="padWheel"></b></span><span>侧滑角<b id="padSlip"></b></span></div>
+   <div class="rackLine"><i id="padSteer"></i></div>
+   <div class="padRow labels">油门<div class="padLine"><i id="padThrottle"></i></div></div>
+   <div class="padRow labels">刹车<div class="padLine"><i id="padPressure"></i></div></div>
+   <div id="padResult"></div>
+  </article>
+  <div class="padCenter">
+   <div id="coachPanel" hidden><div><span id="coachMode"></span><strong id="coachDo"></strong><span id="coachInfo"></span><span id="coachNext"></span></div><i id="coachProgress"></i></div>
+   <div id="padTask"></div><div id="padKeys">
+   <button data-practice="KeyH" title="半速示范右弯漂移，操作方向或踏板即可接管">示范 H</button><button data-practice="KeyJ" title="沿同一辆车的轨迹跟练">跟练 J</button><button data-practice="KeyR">滚动起步 R</button><button data-practice="Backspace">静止重置</button>
+   <button data-practice="KeyT" id="roadKey">路面 T</button><button id="stabilityKey" data-practice="Digit6">辅助 6</button><button data-practice="KeyC">视角 C</button><button data-practice="Digit1">越野 1</button><button data-practice="Digit2">跑车 2</button>
+  </div></div>
+ </div>
+ <strong id="benchCue" hidden></strong>
+ <div id="benchRead"><strong id="benchPhase"></strong><div>
+ <b><span id="benchSpeed"></span><small>车速　km/h</small></b><b><span id="benchDist"></span><small>制动距离　m</small></b>
+ <b><span id="benchTime"></span><small>制动时间　s</small></b><b><span id="benchG"></span><small>峰值减速度　g</small></b></div>
+ <p id="benchNote"></p><button id="benchAgain" class="action">再测一次　↵</button></div>
+</section>
+<section id="hud" hidden>
+ <div id="fieldTip" hidden></div><div id="fieldDot" hidden></div><div id="sightPin" hidden></div><div id="senseTags"></div>
+ <div id="physicsPanel" hidden></div>
+ <div class="hudTop">
+  <button class="navBox" data-go="map" title="打开路线地图 · M">
+    <span class="routeShield">G318</span><div><small id="from">成都　前往</small><strong id="to">雅安</strong></div><div class="distance"><b id="remain">2.5</b> <small id="unit">km</small></div><div class="progress"><i id="leg"></i></div>
+  </button>
+  <div class="rightTop"><span id="weather">晴</span><time id="clock">16:08</time><button class="icon" data-go="satchel" title="背包 · Tab" aria-label="背包"><svg viewBox="0 0 24 24"><path d="M9 5V3h6v2M5 18v-8a7 6 0 0 1 14 0v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3ZM5 12h14M9 12v3m-6-3v5m18-5v5"/></svg></button><button class="icon enterJob" data-go="jobs" aria-label="公路委托" title="公路委托 · Y"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 12h18M12 11v4"/></svg></button><button class="icon enterWild" data-go="wild" aria-label="山野探索" title="山野探索 · I"><svg viewBox="0 0 24 24"><path d="m2 20 7-13 3 6 4-10 6 17ZM6 13l3 2 2-2m3-5 2 2 2-2"/></svg></button><button class="icon" data-go="pause" aria-label="暂停"><svg viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14M16 5v14"/></svg></button></div>
+ </div>
+ <button id="radar" data-go="map" aria-label="查看地图"><canvas id="radarCanvas" width="440" height="440"></canvas><span id="radarText"></span></button>
+ <div id="cluster"><canvas id="dial" width="448" height="296"></canvas><div id="gear">D</div><span id="wheelDegrees"></span><div id="inputs"><i id="brakeIn"></i><i id="gasIn"></i></div><div id="velocity">0</div><div class="kmh">km/h</div><span id="odo"></span><span id="cruise"></span></div>
+ <div id="walkHint" hidden><div><b id="walkMode">徒步</b><span><span id="onFootTitle">距车辆 </span><strong id="onFoot"></strong></span></div><button id="contextAction"><kbd id="travelKey">F</kbd><span id="travelAction">上车</span></button></div>
+ <div id="extraKeys" hidden><button data-hold="Space" id="jumpLabel">跳跃</button><button data-key="KeyJ" id="bikeLabel">骑车</button><button data-key="KeyU" id="wingLabel">起飞</button><button data-key="KeyZ" id="sneakLabel">蹲行</button><button data-key="KeyE" id="actLabel">叫车</button><button data-key="KeyK" id="pitchLabel">扎营</button></div>
+ <button id="jobHUD" data-go="jobs" hidden><i id="jobDir"></i><span><b id="jobAim"></b><small id="jobMeta"></small></span><strong id="jobClock"></strong></button>
+ <div id="raceBar" hidden><i id="raceArrow"></i><span id="raceStage"></span><b id="raceTime"></b><button data-key="KeyY" title="重新挑战">↺</button></div>
+ <div id="raceCount" hidden></div>
+ <button id="waypoint" data-go="wild" hidden><i id="pinArrow"></i><span id="pinText"></span></button>
+ <div id="keyline"></div>
+ <div id="doorStatus" hidden><span id="doorText"></span><i id="doorBar"></i></div>
+ <div id="viewQuest" hidden><span>◇</span><strong id="viewName"></strong><small id="questSub"></small></div>
+ <div id="touchBar"><button data-key="KeyF">下车</button><button data-key="KeyC">视角</button><button data-key="KeyX">巡航</button><button data-key="KeyP">拍照</button><button data-key="KeyR">复位</button></div>
+ <div id="touchDrive"><div><button data-hold="KeyA">◀</button><button data-hold="KeyD">▶</button></div><div><button data-hold="Space" id="pedalHand">手刹</button><button data-hold="KeyS" id="pedalS">刹车</button><button data-hold="KeyW" id="pedalW">油门</button></div></div>
+</section>
+<div id="arrival" hidden><small id="arrivalEn"></small><strong id="arrivalCn"></strong><span id="arrivalNum"></span></div>
+<div id="pause" class="overlay" hidden>
+ <div class="panel"><div class="eyebrow">W E S T B O U N D</div><h2>旅途暂停</h2><p id="pausedAt"></p>
+ <nav class="stack">
+  <button class="mainAction" data-go="resume">继续旅程 <kbd>Esc</kbd></button>
+  <button data-go="satchel">背包与炊事 <kbd>Tab</kbd></button>
+  <button data-go="wild">山野探索 <kbd>I</kbd></button>
+  <button data-go="map">路线地图 <kbd>M</kbd></button>
+  <button data-go="cast">山野档案 <kbd>O</kbd></button>
+  <button data-go="config">车库与设置 <kbd>G</kbd></button>
+  <button data-go="lab">物理试验场 <kbd>F8</kbd></button>
+  <button data-go="help">操作指南 <kbd>H</kbd></button>
+  <button data-go="photo">自由拍照 <kbd>P</kbd></button>
+  <button data-go="home">保存并回到主菜单</button>
+ </nav></div>
+</div>
+<div id="map" class="overlay" hidden>
+ <div class="atlas">
+  <header><div><div class="eyebrow">G318 &nbsp; / &nbsp; ROUTE BOOK</div><h2>川藏南线</h2></div><div id="totals"></div><button class="flat" data-go="wild">山野探索</button><button class="flat" data-go="journal">旅行相册</button><button class="close icon" data-go="back" aria-label="关闭地图">×</button></header>
+  <div class="chart" id="chart"><canvas id="terrainMap"></canvas><div id="points"></div><div class="legend">行程示意图　·　里程按游戏道路计算</div></div>
+  <div class="mapBottom"><button class="thumb" id="thumb" aria-label="查看观景照片" hidden><img id="postcard" alt="旅行相册"></button><div class="story"><small id="routeNumber"></small><h3 id="routeTitle"></h3><p id="routeStory"></p></div>
+  <div class="visits"><button data-go="jump" class="action" id="jump"></button><button data-go="viewpoint" class="action alt" id="viewpoint"></button></div></div>
+ </div>
+</div>
+<div id="journal" class="overlay" hidden><div class="atlas">
+ <header><div><div class="eyebrow">G318 &nbsp; / &nbsp; PHOTO JOURNAL</div><h2>沿途印记</h2></div><div id="collection"></div><button data-go="closeBook" class="close icon" aria-label="关闭相册">×</button></header>
+ <div id="tiles"></div>
+ <div id="fieldHeader">野外观察 <span id="seen"></span></div><div id="speciesGrid"></div>
+ <p>按 P 拍照，在拍照模式按 C 切换长焦镜头，用滚轮拉近。出现动物名字时按 Enter 保存。选择一张照片查看留影。未收集的地点可直接前往，在观景点附近按 P 留影并保存。</p></div>
+ <div id="enlarge" hidden><img id="bigPhoto" alt="观景照片"><button data-go="closeZoom" class="close icon" aria-label="关闭预览">×</button></div>
+</div>
+<div id="config" class="overlay" hidden>
+ <div class="dialog"><header><div><small class="eyebrow">GARAGE</small><h2>车库与设置</h2></div><button id="openTune" class="flat" aria-expanded="false">驾驶调校</button><button id="openSaves" class="flat">旅行存档</button><button class="icon close" data-go="back" aria-label="关闭设置">×</button></header>
+ <div class="modelRow"><button data-model="0" class="flat">远征 4×4　越野车</button><button data-model="1" class="flat">流星 GT　跑车</button></div>
+ <div id="swatches"></div>
+ <section id="tune" hidden>
+  <div class="driveSpec"><small id="driveTrain"></small><strong id="lockRange"></strong><span id="lockDetail"></span></div>
+  <div class="form">
+   <label>总行程<select id="wheelLock"><option>540°</option><option>720°</option><option>900°</option><option>1080°</option></select></label>
+   <label>稳定辅助<select id="assist"><option>公路</option><option>运动</option><option>关闭</option></select></label>
+   <label>键盘转向<select id="sensitivity"><option>舒缓</option><option>标准</option><option>快速</option></select></label>
+   <label>刹车响应<select id="brakeFeel"><option>柔和</option><option>标准</option><option>灵敏</option></select></label>
+   <label>驾驶舱双手<select id="driverHands"><option>显示</option><option>隐藏</option></select></label>
+   <button class="flat" id="tunePractice">进入练车场　F6</button>
+  </div>
+  <p id="tuneAdvice"></p>
+  <details id="hardware"><summary>外接方向盘与踏板　·　手柄振动</summary>
+   <select id="padDevice" aria-label="输入设备"></select><p id="padHint"></p><div id="padLive" hidden></div>
+   <button class="flat" id="bindWheel">开始校准</button> <button class="flat" id="clearWheel" hidden>恢复手柄</button>
+   <label class="padVibration">手柄振动<select id="padVibration"><option>关闭</option><option>轻微</option><option>标准</option></select></label>
+   <small id="rumbleState"></small>
+  </details>
+  <p>按住鼠标右键横拖能精细转向。按 6 切换稳定辅助，按 [ 或 ] 降挡或升挡，反斜杠切换自动和手动。按 F6 可在独立场地练习刹车与漂移。</p>
+ </section>
+ <div class="form" id="commonOptions">
+  <label>旅行者<select id="look"><option>鸭舌帽 · 墨镜</option><option>陆川 · 短发</option><option>洛桑 · 针织帽</option><option>向晴 · 低马尾</option><option>卓玛 · 挽发</option><option>江月 · 发髻</option><option>陈伯 · 银发</option></select></label>
+  <label>外套<select id="coat"><option>山地冲锋衣</option><option>绗缝羽绒服</option><option>羊羔绒夹克</option></select></label>
+  <label>旅行背包<input id="pack" type="checkbox" checked></label>
+  <label>配色<select id="outfit"><option>日照橙</option><option>雪松绿</option><option>靛蓝</option><option>枫叶红</option><option>姜黄</option><option>苔藓绿</option><option>暮紫</option><option>沙白</option></select></label>
+  <label id="scarfRow" hidden>信使围巾<input type="checkbox" id="scarf"></label>
+  <label>车身颜色<span id="paintName"></span></label>
+  <label>画质<select id="quality"><option>流畅</option><option>标准</option><option>精细</option></select></label>
+  <label>天气<select id="skyChoice"></select></label>
+  <label>巡航速度<select id="cruiseK"><option value="55">55 km/h</option><option value="82">82 km/h</option><option value="104">104 km/h</option></select></label>
+  <label>动态昼夜<input type="checkbox" id="liveTime"></label>
+  <button class="flat" id="quickPractice">进入练车场　F6</button>
+  <label>游戏时间<span id="timeLabel"></span><input type="range" id="time" min="0" max="23.98" step=".02"></label>
+  <label>音效音量<input id="volume" type="range" min="0" max="100"></label>
+  <button class="flat" data-go="sound" id="audioLabel"></button>
+  <button class="flat" data-go="import">选择本地音乐</button>
+  <button class="flat" data-go="fullscreen">切换全屏</button>
+  <button class="flat" data-go="resetTime">恢复白天晴空</button>
+ </div>
+ <button class="action" data-go="back">完成</button>
+ </div>
+</div>
+<dialog id="saveManager" aria-labelledby="saveTitle">
+ <header><div><small class="eyebrow">G318　 /　 JOURNEY</small><h2 id="saveTitle">旅行存档</h2></div><button id="closeSaves" class="icon close" aria-label="返回设置">×</button></header>
+ <section><small>当前旅程</small><b id="saveSummary"></b></section>
+ <p>保留落脚点、车辆、帐篷、背包、委托成绩、地图收藏、设置和相册缩略图。进行中的委托与计时赛需重新开始。原尺寸照片单独保存在浏览器下载目录。</p>
+ <div><button id="writeBackup" class="flat">导出当前存档　↓</button><button id="chooseBackup" class="flat">选择存档文件　↑</button></div>
+ <p role="status" id="saveStatus"></p>
+ <button class="action" id="loadProgress" hidden>确认替换并载入</button>
+ <input id="readBackup" type="file" accept=".json,application/json" hidden>
+</dialog>
+<input id="audiofile" type="file" accept="audio/*" hidden>
+<div id="help" class="overlay" hidden>
+ <div class="dialog"><header><div><small class="eyebrow">DRIVING GUIDE</small><h2>操作指南</h2></div><button class="icon close" data-go="back" aria-label="关闭帮助">×</button></header>
+ <div id="manual"></div>
+  <p>按住鼠标右键横拖可精细转向，松手回正。驾驶时松开 W 会随挡位减速。轻点 S 轻刹，按住 S 逐渐加重，Shift＋S 急刹。入弯短拉空格，车尾甩出后松手刹、反打并轻补油，车身回正时松开方向键。按 G 打开驾驶调校。手柄左摇杆转向，RT 油门，LT 脚刹，A 手刹，十字键上下换挡。</p>
+ <p>按 Tab 查看背包、车载箱、食谱或前往草场和湖岸。装备猎弓或钓竿后按 E 操作，再按 1 或 2 收起。按 4 查找采集物。按 F8 进入物理试验场。按 I 选择支路、骑行、起飞或点选地图自由落脚。步行时 J 骑车，U 展开动力伞。骑行中空格跳跃，飞行中空格上升、S 下降、U 降落。靠近观景点按 P 拍照收集印记。按 F 下车后可越过矮栏、下水游泳，在平地按 K 扎营。靠近营地或走进茶社按 E 休息。在别处按 E 可将车送到附近。橙色箭头指向停车位置。进度自动保存在本机浏览器。</p>
+ <button data-go="back" class="action">知道了</button></div>
+</div>
+<div id="photo" hidden>
+ <div class="edge"><div class="photoPlace"><small>G318 &nbsp;/&nbsp; PHOTO MODE</small><h3 id="photoWhere"></h3></div><button class="icon close" data-go="back" aria-label="退出拍照">×</button></div>
+ <div id="framelines"></div>
+ <div id="wildMark" hidden></div>
+ <div class="photoButtons"><span>拖动旋转 · 滚轮缩放</span><button data-go="portrait" id="portraitView" hidden>人像 O</button><button data-go="aperture" id="blurToggle" hidden>景深开</button><button data-go="lens" id="lensSwitch">长焦 C</button><button data-go="zoomOut">−</button><button data-go="zoomIn">＋</button><button data-go="filter" id="filterName">原色</button><button data-go="stamp" id="stampName">题字开</button><button class="action" data-go="shutter">拍照保存 <kbd>↵</kbd></button></div>
+</div>
+<div id="finish" class="overlay" hidden><div class="panel">
+ <div class="eyebrow">L H A S A &nbsp; / &nbsp; 15</div><h2>抵达拉萨</h2><p id="summary"></p>
+ <p>风穿过山口，也吹过你来时的路。</p>
+ <nav class="stack"><button class="mainAction" data-go="resume">留在这里</button><button data-go="photo">拍张照片</button><button data-go="map">回看路线</button><button data-go="home">返回主菜单</button></nav>
+</div></div>
+<div id="jobs" class="overlay" hidden>
+ <section class="dispatch"><header><div><small class="eyebrow">G 3 1 8　/　调 度 台</small><h2>公路委托</h2></div><div class="walletBox"><b id="wallet"></b><small id="jobsDone"></small></div><button class="icon close" aria-label="关闭委托" data-go="back">×</button></header>
+ <div class="dispatchRow"><b id="jobsRegion"></b><span>出发区域</span><select id="jobPlace" aria-label="委托出发区域"></select></div>
+ <div class="dispatchCards">
+ <button data-job="0"><small>01　/　物资运输</small><h3>山路急送</h3><p></p><footer><strong></strong><span>接单　↗</span></footer></button>
+ <button data-job="1"><small>02　/　载客服务</small><h3>顺风接驳</h3><p></p><footer><strong></strong><span>接单　↗</span></footer></button>
+ <button data-job="2"><small>03　/　跟车挑战</small><h3>车队同行</h3><p></p><footer><strong></strong><span>接单　↗</span></footer></button>
+ </div>
+ <footer><span id="dispatchNote"></span><button id="quitJob" class="flat" hidden>放弃当前委托</button></footer>
+ </section>
+</div>
+<div id="talk" hidden>
+   <section class="conversation">
+    <header><small id="visitorTitle"></small><button class="icon close" id="leaveChat" aria-label="离开">×</button></header>
+    <h2 id="visitorName"></h2><p id="visitorWords"></p>
+    <div class="letter" id="letter" hidden><small id="mailTo"></small><strong id="postNote"></strong><i>318</i></div>
+    <div id="answers"></div>
+    <footer>数字键选择　·　Esc 离开</footer>
+   </section>
+</div>
+<div id="wild" class="overlay" hidden>
+ <section class="explorer">
+  <header><div class="wTitle"><svg viewBox="0 0 24 24"><path d="m2 20 7-13 3 6 4-10 6 17ZM6 13l3 2 2-2m3-5 2 2 2-2"/></svg><b>山野探索</b><small>OFF THE HIGHWAY</small></div>
+   <div id="expStats"></div><button data-go="back" class="icon close" aria-label="关闭山野地图">×</button>
+  </header>
+  <div class="wStage">
+   <div id="wMap">
+    <canvas id="relief" aria-label="拖动地图，滚轮缩放，单击标记地点"></canvas>
+    <div class="compass"><b>N</b><svg viewBox="0 0 24 24"><path d="M12 1 4 22l8-5 8 5Z" fill="#ffeacf"/><path d="M12 1v16l8 5Z" fill="#dda547"/></svg></div>
+    <div class="zoomGroup"><button id="wildPlus" aria-label="放大地图">＋</button><button id="wildLess" aria-label="缩小地图">−</button><button id="wildHere" title="查看当前位置" aria-label="我的位置"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg></button></div>
+    <div class="mapGuide"><b></b>国道<i></i>山路<span>拖动平移　·　滚轮缩放</span></div>
+    <div id="pinActions" hidden>
+     <strong id="pinHere">已标记</strong><button id="pinGo">在此徒步</button><button id="pinNav">设为路标</button>
+     <button id="pinKeep" title="收藏地点">☆</button><button id="pinClose" aria-label="取消选点">×</button>
+    </div>
+   </div>
+   <div id="wDetails">
+    <div class="wHead"><small id="wildRegion"></small><span><button id="lastWild" aria-label="上一站">‹</button><button id="nextWild" aria-label="下一站">›</button></span></div>
+    <h2 id="wildName"></h2>
+    <div class="elev"><canvas width="590" height="114" id="profile"></canvas><span id="wildLength"></span><span id="wildClimb"></span></div>
+    <div class="wildActions">
+     <button data-trip="host"><svg viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 10v10h14V10M10 20v-7h4v7"/></svg><span>拜访驿站<small id="wildHost"></small></span></button>
+     <button data-trip="car"><svg viewBox="0 0 24 24"><path d="M3 12l3-7h12l3 7v7h-3v-2H6v2H3ZM3 12h18M6 14.6h2m8 0h2"/></svg><span>自驾上山<small>从路口出发</small></span></button>
+     <button data-trip="bike"><svg viewBox="0 0 24 24"><circle cx="5.2" cy="16" r="4.3"/><circle cx="18.8" cy="16" r="4.3"/><path d="m5 16 4-8h7l-5 8H5m6 0L8 5H6m13 11L15 4h3"/></svg><span>山地骑行<small>沿碎石支路</small></span></button>
+     <button data-trip="wing"><svg viewBox="0 0 24 24"><path d="M2 12C2 0 22 0 22 12 16 7 8 7 2 12Zm0 0 9 6m11-6-9 6M6 7l5 11M18 7l-5 11M12 18v4"/></svg><span>动力伞<small>从坡顶展翼</small></span></button>
+    </div>
+    <button class="routeTrial" id="trialStart" data-trip="trail"><span>下山计时赛</span><small id="bestTrial">个人纪录</small><i>↗</i></button>
+    <div class="wMore"><button id="hostNav">导航到驿站</button><select id="spotList" aria-label="已收藏的地点"></select></div>
+    <button id="moreJobs" data-go="jobs">公路委托　·　送货 / 接人 / 跟车 ↗</button>
+    <div id="wildTip">点选左侧地图任意地点，即可标记、收藏或直接前往。</div>
+   </div>
+  </div>
+  <nav id="wildStops" aria-label="选择旅途站点"></nav>
+ </section>
+</div>
+<div id="notice" role="status"></div><div id="flash"></div>
+
+
+<section id="cast" class="screen" aria-label="山野档案" hidden>
+ <header class="castTop">
+   <div class="castBrand"><svg viewBox="0 0 58 31"><path d="M1 27 18 5l6 7L32 2l21 25H41l-9-12-9 12H11l6-9-4-4-9 13ZM32 7l-7 9 5-3 4 3 3-2Z" fill-rule="evenodd" fill="currentColor"/></svg>山野档案</div>
+   <nav id="castTabs"><button data-sheet="tab" data-n="0">旅行者</button><button data-sheet="tab" data-n="1">野生动物</button></nav>
+   <button data-go="back" class="castExit"><span>返回</span> <kbd>Esc</kbd></button>
+ </header>
+ <aside class="castSide">
+   <div class="castIdentify"><span id="castKicker"></span><i></i><span id="castCount"></span></div>
+   <div class="castPicker"><h2 id="castTitle"></h2><div><button data-sheet="prev" aria-label="上一位">‹</button><button data-sheet="next" aria-label="下一位">›</button></div></div>
+   <div id="castLoc"></div>
+   <p id="castBio"></p>
+   <section id="castWear">
+     <div class="castChoices" id="castLayer">
+       <button data-sheet="coat" data-n="0">冲锋衣</button><button data-sheet="coat" data-n="1">羽绒服</button><button data-sheet="coat" data-n="2">羊羔绒夹克</button>
+     </div>
+     <div id="castSwatches"></div>
+     <div id="castCarry"><button data-sheet="bag" id="castPack">背包</button><button data-sheet="cap" id="castCap">帽子与墨镜</button><button data-sheet="scarf" id="castScarf">信使围巾</button></div>
+     <button id="castSave" data-sheet="save">选用这套行装 <svg viewBox="0 0 32 20"><path d="M1 10h28M21 2l8 8-8 8" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+   </section>
+   <section id="castAnimal">
+    <div class="castChoices" id="castBehaviour"><button data-sheet="act" data-n="0">张望</button><button data-sheet="act" data-n="1">漫步</button><button data-sheet="act" data-n="2">觅食</button></div>
+    <p id="castHabitat">旅途中用镜头对准动物，按快门后就能把照片收入沿途手记。</p>
+   </section>
+ </aside>
+ <nav id="castView"><button data-sheet="mode" data-n="0">材质</button><button data-sheet="mode" data-n="1">素模</button><button data-sheet="mode" data-n="2">线框</button></nav>
+ <div id="castBase">
+   <div class="castSteps"><button data-sheet="view" data-n="0">近景</button><button data-sheet="view" data-n="1">半身</button><button data-sheet="view" data-n="2">全身</button></div>
+   <button data-sheet="orbit" id="castOrbit" title="自动旋转 · R"><svg viewBox="0 0 32 20"><path d="M20 5c8 .5 11 3 11 5 0 4-7 6-15 6S1 14 1 10c0-3 5-5 12-5M9 1l5 4-5 4"/></svg>旋转</button>
+   <button data-sheet="walk" id="castWalk">试走</button>
+ </div>
+ <div class="castGuide">拖动旋转　/　滚轮缩放　/　← → 切换</div>
+</section>

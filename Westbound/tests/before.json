@@ -1,0 +1,17 @@
+{
+  "version": "0E56CB1670049953F9F732D9AF42BC4AF9E4662D6B89329D3732ABBFAEC49D8B",
+  "car": "远征 4×4",
+  "rate": 90,
+  "laneAssist": false,
+  "wet": 0,
+  "snow": 0,
+  "grade": 0,
+  "kg": 0,
+  "from": 80,
+  "afterBrake200ms": 73.368,
+  "peakG200ms": 0.938,
+  "afterCoast5s": 75.143,
+  "serviceStop": 26.984197639352224,
+  "emergencyStop": 26.984197639352224,
+  "lockAt1_6s": 73.89042703759723
+}

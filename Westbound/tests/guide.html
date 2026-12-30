@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>向西 318　|　玩家手册</title>
+<style>
+:root{--pine:#132f2c;--sea:#166653;--gold:#f8b653;--burn:#a9501c;--line:#cecfc3;--page:#f6f3ed}
+*{box-sizing:border-box}
+html{scroll-padding-top:89px}
+body{margin:0;color:#223d38;background:var(--page);font:16px/1.83 "Microsoft YaHei UI","PingFang SC",sans-serif}
+a{color:inherit;text-decoration:none}button,input{color:inherit;font:inherit}button{cursor:pointer;border:none;background:none}
+:focus-visible{outline:3px solid #da842d;outline-offset:3px}
+header{background:#102723;color:#fffaed;position:sticky;top:0;z-index:2}
+.wrap{width:min(91%,1260px);margin:auto}header .wrap,header b,header div span,header .action,section h2,.find,.demo,nav a{display:flex;align-items:center}
+header .wrap{justify-content:space-between;height:68px}
+header b{font-size:19px;letter-spacing:1px;gap:11px;white-space:nowrap}
+svg{width:39px}header b i{color:var(--gold);font:italic 800 23px Arial;margin-left:-6px}
+header span{gap:28px;font-size:14px}header a:hover,header a:focus-visible{color:var(--gold)}
+header .action{background:var(--gold);color:#162a25;font-weight:700;line-height:2.72;padding:0 20px;border-radius:5px;gap:21px}
+header .action:hover{background:#f9ca7b;color:#162a25}
+.hero{position:relative;background:#152e2b;color:white;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 64%}
+.hero .wrap{position:relative;padding-block:clamp(55px,7.25vw,122px)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c2424eb,#0d2625a1 29%,#0c202007 62%),linear-gradient(0deg,#1126203f,transparent 27%)}
+.hero .wrap{z-index:1}
+small{font:600 12px/1.55 Arial,sans-serif;color:var(--gold);letter-spacing:.21em}
+h1{font-size:clamp(35px,4.25vw,76px);line-height:1.23;letter-spacing:.04em;margin:.29em 0 .34em}
+.hero p{margin:0;max-width:30em;color:#fff9e9;font-size:clamp(15px,1.15vw,20px)}
+.hero strong{color:#ffcc78}kbd{display:inline-block;border:1px solid #eee9dca1;padding:.12em .55em;line-height:1.24;border-radius:.28em;box-shadow:0 2px #eae4d855;margin:0 .11em}
+main.wrap{display:grid;grid-template-columns:minmax(210px,24%) 1fr;gap:clamp(28px,4.8vw,92px);align-items:start;padding-top:44px;padding-bottom:50px}
+aside{position:sticky;top:96px}
+.find{height:49px;border:1px solid #aeb8ac;border-radius:6px;background:#fffdf7;padding:0 12px;gap:8px}
+.find:focus-within{outline:2px solid var(--sea)}
+.find svg{width:21px;flex:none}
+input{min-width:0;flex:1;padding:0;border:none;background:none;font-size:15px}
+input:focus-visible{outline:none}
+#reset{font-size:23px}
+nav{display:grid;margin-top:22px}
+nav a{padding:11px 3px;border-bottom:1px solid var(--line);font-weight:650;gap:20px}
+em{font:600 13px/1.3 Bahnschrift,Arial;color:var(--burn);letter-spacing:1px}
+nav a.active,nav a:hover,.demo a{color:var(--sea)}
+nav a.active:after{content:"↘";margin-left:auto}
+#hits{color:#4c605b;font-size:14px;display:block;margin:15px 0}
+article{min-width:0}section{margin-bottom:46px}section h2{color:var(--pine);font-size:28px;gap:16px;line-height:1.56;margin:0 0 18px}
+section h2 em{display:inline-flex;align-items:center;gap:11px;font-size:16px}section h2 em:after{content:"";width:32px;height:2px;background:#cb8755}
+p{margin:0 0 17px}section b{color:#122f2d}
+ol{margin:22px 0;padding:0;list-style:none;counter-reset:order}
+li{position:relative;border-top:1px solid var(--line);padding:13px 0 13px 45px;counter-increment:order}
+li:before{position:absolute;content:counter(order);top:16px;left:0;display:grid;place-content:center;width:26px;height:26px;border-radius:50%;color:white;font:600 14px/1 Arial;background:#226354}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.75;margin-bottom:21px}
+td,th{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:#faf8f0;background:#193c36;font-size:14px}
+td:first-child{width:24%;font-weight:650;color:#143b33}
+tbody tr:nth-child(even){background:#e9eae25e}
+figure{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 23px}
+figure img,.demo img{width:100%;display:block}
+.labJump{color:#00645e;font-weight:650;border-bottom:1px solid #4c938276}
+#unit1 figure{margin-bottom:.85em}
+#unit1 figure img{border-radius:6px}
+@media(max-width:810px){#unit1 figure{grid-template-columns:1fr}}
+.demo{background:#193c36;color:#fcf9ef;margin-bottom:27px}
+.demo img{width:51%;align-self:stretch;object-fit:cover}
+.demo div{padding:21px 28px}.demo a{color:#ffca77;font-weight:600}.demo a:hover{text-decoration:underline}
+h3{font-size:22px;margin:4px 0}.demo p{font-size:14px;color:#e3e9df;margin-bottom:8px}
+footer{background:var(--pine);padding:28px 0;color:#f2e9d9;font-size:14px}footer a{float:right}
+[hidden]{display:none!important}
+@media(min-width:1700px){.hero img{object-position:55% 63%}}
+@media(max-width:897px){main.wrap{grid-template-columns:1fr;gap:20px;padding-top:20px}aside{top:64px;background:var(--page);padding-top:10px;z-index:1}html{scroll-padding-top:211px}nav{display:flex;overflow:auto;gap:23px;margin-top:2px}nav a{flex:none;font-size:14px;gap:6px}nav a.active:after{display:none}.hero p{max-width:55%}#hits{margin:5px 0 0}.demo div{padding:16px}}
+@media(max-width:600px){body{font-size:15px}header .wrap{height:57px}header b{font-size:15px;gap:6px}header b i{font-size:19px;margin-left:0}header span{gap:14px;font-size:13px}header .action{padding:0 13px}header b svg{width:29px}.hero .wrap{padding:49px 0 29px}.hero p{max-width:none;margin-top:80px;font-size:14px}.hero:after{background:linear-gradient(0deg,#0a1c1cfa,transparent 60%),linear-gradient(96deg,#0e211f91,transparent 95%)}.hero small{font-size:10px}.hero img{object-position:53% 58%}h1{font-size:33px;letter-spacing:.01em;text-shadow:0 2px 8px #1227}aside{top:54px}nav{gap:15px}section h2{font-size:24px}td,th{padding:10px 9px}td:first-child{width:29%}.demo{display:block}.demo img{width:100%}table{font-size:14px}figure{gap:5px}footer{font-size:12px}}
+@media print{header,aside,.hero,footer,figure,.demo{display:none}main.wrap{display:block;padding:0;width:100%}body{font-size:12px}table{font-size:11px}tr,li,p{break-inside:avoid}td,th{padding:.35em}h2{break-after:avoid}section{margin-bottom:18px}}
+</style></head>
+<body>
+<header><div class="wrap"><a href="#top"><b><svg viewBox="0 0 54 31" aria-hidden="true"><path fill="#efb058" d="M1 27 17 5l6 8L31 1l22 26h-8L31 10 16 27H9l10-12-2-3-10 15z"/><path fill="#fff4de" d="m21 27 10-12 10 12h-7l-3-5-4 5z"/></svg>向西 <i>318</i></b></a>
+<span><a href="向西318-实测报告.html">实测报告 ↗</a><a class="action" href="向西318.html">进入游戏　↗</a></span></div></header>
+<div id="top" class="hero"><img src="@@COVER@@" alt="傍晚，越野车停在然乌湖边的山路上">
+ <div class="wrap"><small>WESTBOUND　 /　 玩家手册</small><h1>从成都出发</h1>
+  <p>按 <kbd>Enter</kbd> 进入旅程，按 <kbd>X</kbd> 巡航。沿途有 <strong>15 站</strong>，<br>在任何一站停稳后按 <kbd>F</kbd> 下车。</p></div>
+</div>
+<main class="wrap">
+<aside>
+ <div class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.3"/><path d="M16 16l6 6"/></svg><input id="q" type="text" autocomplete="off" placeholder="搜索按键或玩法" aria-label="搜索按键或玩法"><button id="reset" aria-label="清空搜索" hidden>×</button></div>
+ <nav>@@NAV@@</nav><output id="hits" aria-live="polite"></output>
+</aside>
+<article>@@BODY@@<p id="empty" hidden>没有找到这项操作。试试“换车”“烹饪”“存档”或“F8”。</p></article>
+</main>
+<footer><div class="wrap"><a href="#top">回到顶部　↑</a>向西 318　 /　 单机离线版</div></footer>
+<script>
+const $=s=>document.querySelector(s),list=s=>[...document.querySelectorAll(s)]
+const q=$('#q'),chapters=list('article section'),links=list('nav a'),entries=list('[data-find]')
+const alias=[['做饭','做菜','炊事','烹饪','菜谱','野炊','煮饭'],['回放','回看','逐帧','慢放'],['换车','换乘','车库'],['杀牦牛','牦牛','狩猎','打猎','猎弓'],['行囊','背包','物品','库存'],['换衣服','换装','外套'],['起飞','动力伞','飞行'],['保存','读档','备份','存档'],['碰撞','追尾','撞车','撞击'],['刹车','刹停','制动','急刹','减速'],['漂移','甩尾','侧滑','反打','跟练'],['方向盘','转向','转角','回正'],['踏板','校准','手柄','外设'],['入挡','挡位','换挡','挂档','档位','手动挡'],['空格','space'],['回车','enter'],['山地车','单车','自行车'],['巡航','自动驾驶'],['地图','站点','传送'],['任务','委托']]
+const clean=v=>v.toLowerCase().replace(/\s/g,'')
+const lines=entries.map(n=>clean(n.textContent))
+function update(){
+ const query=clean(q.value)
+ const keywords=alias.find(opts=>opts.includes(query))||[query]
+ let count=0
+ entries.forEach((e,i)=>{
+  const matched=keywords.some(word=>lines[i].includes(word)||clean(e.closest('section').querySelector('h2').textContent).includes(word))
+  e.hidden=!matched
+  if(matched)count++
+ })
+ list('table').forEach(n=>n.hidden=!n.querySelector('tbody tr:not([hidden])'))
+ list('figure,.demo').forEach(n=>n.hidden=!!query)
+ chapters.forEach((n,i)=>n.hidden=links[i].hidden=!n.querySelector('[data-find]:not([hidden])'))
+ $('#hits').textContent=query?'找到 '+count+' 条操作说明':''
+ $('#empty').hidden=count>0
+ $('#reset').hidden=!query
+ if(query||window.scrollY>$('.hero').offsetHeight)scrollTo(0,$('.hero').offsetHeight)
+ track()
+}
+function track(){
+ const current=chapters.filter(n=>!n.hidden&&n.getBoundingClientRect().top<(innerWidth<898?245:133)).at(-1)||chapters.find(n=>!n.hidden)
+ links.forEach((a,i)=>a.classList.toggle('active',chapters[i]===current))
+}
+q.addEventListener('input',update)
+$('#reset').onclick=()=>{q.value='';update();q.focus()}
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&q.value)$('#reset').click()
+ if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}
+})
+addEventListener('scroll',track,{passive:true})
+track()
+</script></body></html>

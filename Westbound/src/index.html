@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>向西 318 · WESTBOUND</title>
+<style>/*CSS*/</style></head>
+<body><canvas id="land"></canvas>
+<!--UI-->
+<script>
+window.addEventListener('error',function(e){
+  const msg=document.getElementById('loadMsg')
+  if(msg&&!document.getElementById('loading').hidden)msg.textContent='未能启动 3D 场景。请使用开启图形加速的新版 Chrome 或 Edge 浏览器，关闭多余标签页后重新打开。'
+})
+document.getElementById('land').addEventListener('webglcontextlost',function(e){
+  e.preventDefault()
+  document.getElementById('loading').hidden=false
+  document.getElementById('loadMsg').textContent='显卡连接中断。请按 Ctrl + R 重新载入游戏，尝试切换到流畅画质。'
+})
+</script>
+<script>/*GAME*/</script>
+<!-- /*LICENSE*/ -->
+</body></html>
