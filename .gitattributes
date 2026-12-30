@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.zip binary
+*.jpg binary
+*.png binary
+*.webp binary
+play/*.html -text linguist-generated=true
+play/*.txt -text
+Westbound/src/*.json -text linguist-generated=true
+reports/*.json -text linguist-generated=true
